@@ -285,45 +285,349 @@
 
         const packs = document.querySelectorAll(".pack");
         packs.forEach((pack) => {
-            pack.addEventListener("click", () => {
-                packs.forEach((p) => p.classList.remove("active"));
-                pack.classList.add("active");
-                selectedPack = pack.getAttribute("data-pack");
-                selectedPrice = pack.getAttribute("data-price");
-            });
-        });
-
-        function showStatus(message, isError = false) {
-            const box = document.getElementById("statusBox");
-            box.style.display = "block";
-            box.style.borderColor = isError ? "#ff5252" : "rgba(255, 193, 7, 0.65)";
-            box.style.color = isError ? "#ff8a80" : "#ffe082";
-            box.textContent = message;
+            pack.addEventListener("click", (<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOMAN TOP UP - Free Fire</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        document.getElementById("btnKontinye").addEventListener("click", () => {
-            const playerId = document.getElementById("playerId").value.trim();
-            const playerName = document.getElementById("playerName").value.trim();
+        body {
+            background-color: #0b0c10;
+            color: #ffffff;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+        }
 
-            if (!playerId) {
-                showStatus("Tanpri antre ID Free Fire ou anvan w kontinye.", true);
-                document.getElementById("playerId").focus();
-                return;
-            }
+        .app {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
 
-            showStatus(
-                `ID konfime (${playerId}${playerName ? " - " + playerName : ""}). Chwazi pake w epi peye sou NatCash ${NATCASH_NUMBER}.`
-            );
-            document.getElementById("packsSection").scrollIntoView({ behavior: "smooth" });
-        });
+        .card {
+            background-color: #161822;
+            border: 1px solid #292d3e;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
 
-        document.getElementById("btnCopyNatcash").addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText(NATCASH_NUMBER);
-                showStatus(`Nimewo NatCash ${NATCASH_NUMBER} kopye!`);
-            } catch (e) {
-                showStatus(`Nimewo NatCash la se: ${NATCASH_NUMBER}`);
-            }
-        });
+        .brand {
+            text-align: center;
+        }
 
-        document.getElementById("btnWhatsapp").a
+        .brand h1 {
+            color: #ffc107;
+            font-size: 26px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            color: #b8bfd6;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .section-title {
+            color: #ffc107;
+            font-size: 18px;
+            font-weight: 800;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            text-align: center;
+            font-size: 14px;
+            color: #e4e8f5;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 10px;
+            border: 2px solid #ffffff;
+            background-color: #ffffff;
+            color: #11131a;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .field input.secondary {
+            border-color: #3a405a;
+            background-color: #eef1f7;
+        }
+
+        .btn-yellow {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ffc107;
+            color: #0b0c10;
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-yellow:active {
+            transform: scale(0.98);
+        }
+
+        .status-box {
+            margin-top: 12px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background-color: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.45);
+            color: #ffe082;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .pack {
+            background-color: #1f2333;
+            border: 2px solid #323852;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pack.active {
+            border-color: #ffc107;
+            background-color: rgba(255, 193, 7, 0.16);
+        }
+
+        .pack strong {
+            display: block;
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        .pack span {
+            display: block;
+            font-size: 13px;
+            color: #ffc107;
+            margin-top: 4px;
+            font-weight: 700;
+        }
+
+        .payment-box {
+            text-align: center;
+        }
+
+        .payment-badge {
+            display: inline-block;
+            background-color: #0d47a1;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .natcash-num {
+            font-size: 20px;
+            font-weight: 800;
+            color: #4fc3f7;
+            margin: 6px 0 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-copy {
+            background-color: #263248;
+            color: #ffffff;
+            border: 1px solid #455a80;
+            border-radius: 9px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
+
+        .upload-box {
+            background-color: #11131c;
+            border: 2px dashed #455a80;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .upload-label {
+            display: inline-block;
+            background-color: #1e293b;
+            color: #ffffff;
+            border: 1px solid #64748b;
+            border-radius: 9px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .preview-wrap {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .preview-wrap img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background-color: #090b10;
+        }
+
+        .file-name {
+            font-size: 12px;
+            color: #a5f3fc;
+            margin-top: 6px;
+            word-break: break-all;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background-color: #25d366;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #9aa3be;
+            margin-top: 10px;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="card brand">
+            <h1>DOMAN TOP UP</h1>
+            <p>Top Up Free Fire Rapid • NatCash Aktif</p>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Enfòmasyon Kòmand</div>
+
+            <div class="field">
+                <label for="playerId">ID Free Fire ou:</label>
+                <input type="number" id="playerId" placeholder="Antre ID Free Fire" inputmode="numeric">
+            </div>
+
+            <div class="field">
+                <label for="playerName">Non jwè ou:</label>
+                <input type="text" id="playerName" class="secondary" placeholder="Non jwè">
+            </div>
+
+            <button type="button" class="btn-yellow" id="btnKontinye">Kontinye</button>
+            <div class="status-box" id="statusBox"></div>
+        </div>
+
+        <div class="card" id="packsSection">
+            <div class="section-title">Chwazi Pake Dyaman</div>
+            <div class="packs-grid" id="packsGrid">
+                <div class="pack active" data-pack="100 + 10 Dyaman" data-price="150 HTG">
+                    <strong>💎 100 + 10</strong>
+                    <span>150 HTG</span>
+                </div>
+                <div class="pack" data-pack="310 + 31 Dyaman" data-price="450 HTG">
+                    <strong>💎 310 + 31</strong>
+                    <span>450 HTG</span>
+                </div>
+                <div class="pack" data-pack="520 + 52 Dyaman" data-price="750 HTG">
+                    <strong>💎 520 + 52</strong>
+                    <span>750 HTG</span>
+                </div>
+                <div class="pack" data-pack="Abonman Semèn" data-price="300 HTG">
+                    <strong>📅 Semèn</strong>
+                    <span>300 HTG</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card payment-box" id="paymentSection">
+            <div class="section-title">Peman & Track Code</div>
+            <div class="payment-badge">NatCash sèlman</div>
+            <p class="note">Voye peman an sou nimewo NatCash sa a:</p>
+            <div class="natcash-num" id="natcashDisplay">+509 55807047</div>
+            <button type="button" class="btn-copy" id="btnCopyNatcash">Kopye Nimewo NatCash</button>
+
+            <div class="upload-box">
+                <label for="trackPhoto" class="upload-label">📷 Chwazi Foto Track Code / Resi</label>
+                <input type="file" id="trackPhoto" accept="image/*">
+                <p class="note">Verifye foto a isit la, apre w ap tache l lè WhatsApp la ouvri.</p>
+                <div class="preview-wrap" id="previewWrap">
+                    <img id="previewImg" alt="Apèsi foto track code">
+                    <div class="file-name" id="fileName"></div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-whatsapp" id="btnWhatsapp">
+                Antre sou WhatsApp & Voye Kòmand
+            </button>
+
+            <p class="note">
+                Lè WhatsApp la ouvri (<strong>+509 33765502</strong>), mesaj kòmand lan ap pare — jis peze <strong>+ / Foto</strong> pou w voye kapti ekran <strong>track code</strong> la.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "50933765502";
+        const NATCASH_NUMBER = "+509 55807047";
+
+        let selectedPack = "100 + 10 Dyaman";
+        let selectedPrice = "150 HTG";
+        let uploadedFileName = "";
+
+        const packs = document.querySelectorAll(".pack");
+        packs.forEach((pack) => {
+            pack.addEventListener("click", () => {
+                packs.forEach((p) => p.classList.remove("a
